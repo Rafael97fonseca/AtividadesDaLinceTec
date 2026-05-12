@@ -1,0 +1,23 @@
+#include<stdio.h>
+
+
+int main(){
+    float x;
+    int i;
+
+    printf("digite um numero x para ver sua tabuada: ");
+    scanf("%f", &x);
+    
+    printf("\nTabuada de %.2f (de 1 a 9): \n", x);
+    printf("--------------------------------------------------------------------\n");
+
+    for(i =1; 1 < 9; i++){
+        printf("%.2f x %d = %.2f\n", x, i,  x * i);
+    }
+
+    printf("--------------------------------------------------------------------\n");
+
+    
+
+    return 0;
+}

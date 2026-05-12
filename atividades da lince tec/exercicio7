@@ -1,0 +1,22 @@
+#include<stdio.h>
+
+
+int main(){
+    int i, n, fatorial = 1, entrada;
+    
+    printf("digite um numero inteiro : ");
+    scanf("%f", &entrada);
+
+    n = (int)entrada;
+
+    if(n < 0){
+        printf("nao existe fatorial de um numero negarivo. \n");
+    }else{
+        for(i =1; 1 <=n; i++){
+            fatorial= fatorial * i;
+        }
+        printf("o fatorial de %d e : %d\n", n , fatorial);
+    }
+
+    return 0;
+}

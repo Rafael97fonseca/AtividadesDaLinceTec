@@ -1,0 +1,18 @@
+#include<stdio.h>
+
+int main(){
+    int num, i;
+
+    printf("Digite 5 numeros inteiros: \n");
+
+    for(i = 0; i <=5; i++){
+        scanf("%d", &num);
+
+
+        if(num %2 != 0){
+            printf("o numero %d e impar. \n", num);
+        }
+    }
+
+    return 0;
+}

@@ -1,0 +1,59 @@
+#include<stdio.h>
+
+
+int main(){
+   int x, i, j, temp;
+    int somaPares = 0, somaImpares = 0, somaTotal = 0;
+    int maior, menor;
+
+    printf("Quantos numeros deseja digitar (maximo 100): ");
+    scanf("%d", &x);
+
+    int numeros[100]; 
+
+    for (i = 0; i < x; i++) {
+        printf("Digite o %do numero: ", i + 1);
+        scanf("%d", &numeros[i]);
+
+        
+        if (i == 0) {
+            maior = menor = numeros[i];
+        } else {
+            if (numeros[i] > maior) maior = numeros[i];
+            if (numeros[i] < menor) menor = numeros[i];
+        }
+
+        somaTotal += numeros[i];
+        if (numeros[i] % 2 == 0) somaPares += numeros[i];
+        else somaImpares += numeros[i];
+    }
+
+    
+    for (i = 0; i < x - 1; i++) {
+        for (j = 0; j < x - i - 1; j++) {
+            if (numeros[j] > numeros[j + 1]) {
+                temp = numeros[j];
+                numeros[j] = numeros[j + 1];
+                numeros[j + 1] = temp;
+            }
+        }
+    }
+
+    printf("\n--- RESULTADOS ---\n");
+    
+    printf("a) Ordem crescente: ");
+    for (i = 0; i < x; i++) printf("%d ", numeros[i]);
+
+    printf("\nb) Ordem decrescente: ");
+    for (i = x - 1; i >= 0; i--) printf("%d ", numeros[i]); 
+
+    printf("\nc) Maior: %d | d) Menor: %d", maior, menor);
+    printf("\ne) Soma total: %d", somaTotal);
+    printf("\nf) Media: %.2f", (float)somaTotal / x);
+    printf("\ng) Soma Pares: %d | h) Soma Impares: %d\n", somaPares, somaImpares);
+ 
+
+    
+
+    return 0;
+}
